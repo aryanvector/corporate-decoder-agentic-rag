@@ -1,8 +1,8 @@
+# Corporate Decoder — Agentic RAG for IT Support
 
+## 30-second demo
 
 https://github.com/user-attachments/assets/5dd7f13d-4f55-4610-b27f-3e9af5434222
-
-# Corporate Decoder — Agentic RAG for IT Support
 
 An end-to-end **Forward Deployed Engineer (FDE) project** that turns a notebook-style Agentic RAG workflow into a deployable internal product using **LangGraph, FastAPI, Pinecone, Groq, Tavily, HTML, CSS, and JavaScript**.
 

@@ -78,6 +78,8 @@ This repository demonstrates each layer.
 
 ## 3. Simple Architecture
 
+![Agentic RAG system architecture](docs/system-architecture.png)
+
 ```text
                    ┌─────────────────────┐
                    │   Employee / User   │

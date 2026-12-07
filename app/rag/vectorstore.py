@@ -1,10 +1,13 @@
 import time
 from pinecone import Pinecone , ServerlessSpec
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_openai import OpenAIEmbeddings
 from langchain_pinecone import PineconeVectorStore
 from app.core.config import get_settings
 
 settings = get_settings()
+GEMINI_EMBEDDING_MODEL = "models/gemini-embedding-001"
+GEMINI_EMBEDDING_DIMENSION = 3072
 
 
 _embeddings = None
@@ -47,6 +50,16 @@ def get_embedding_dimension(model_name: str | None = None) -> int:
 def get_embeddings():
     global _embeddings
     if _embeddings is None:
+        if settings.llm_provider == "gemini":
+            if not settings.gemini_api_key:
+                raise RuntimeError("GEMINI_API_KEY is missing")
+            _embeddings = GoogleGenerativeAIEmbeddings(
+                model=GEMINI_EMBEDDING_MODEL,
+                google_api_key=settings.gemini_api_key,
+                output_dimensionality=GEMINI_EMBEDDING_DIMENSION,
+                vertexai=False,
+            )
+            return _embeddings
         if not settings.openai_api_key:
             raise RuntimeError("OPENAI_API_KEY is missing")
         _embeddings = OpenAIEmbeddings(
@@ -62,7 +75,10 @@ def ensure_index():
     if not settings.pinecone_api_key:
         raise RuntimeError("PINECONE_API_KEY is missing")
 
-    desired_dimension = get_embedding_dimension()
+    desired_dimension = (
+        GEMINI_EMBEDDING_DIMENSION if settings.llm_provider == "gemini"
+        else get_embedding_dimension()
+    )
     pc = Pinecone(api_key=settings.pinecone_api_key)
     names = [x["name"] for x in pc.list_indexes()]
 
@@ -73,9 +89,10 @@ def ensure_index():
             current_dimension = index_info.get("dimension")
 
         if current_dimension is not None and current_dimension != desired_dimension:
-            pc.delete_index(name=settings.pinecone_index_name)
-            while settings.pinecone_index_name in [x["name"] for x in pc.list_indexes()]:
-                time.sleep(1)
+            raise RuntimeError(
+                f"Pinecone index {settings.pinecone_index_name!r} has dimension "
+                f"{current_dimension}, expected {desired_dimension}. Choose a new PINECONE_INDEX_NAME."
+            )
 
     if settings.pinecone_index_name not in [x["name"] for x in pc.list_indexes()]:
         pc.create_index(

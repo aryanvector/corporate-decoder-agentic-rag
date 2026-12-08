@@ -4,7 +4,7 @@
   <img src="docs/stack-badges.svg" width="736" alt="Python, FastAPI, LangGraph, Gemini, Pinecone, Tavily, HTML5, CSS, JavaScript, SQLite, Docker, Apache 2.0">
 </p>
 
-<p align="center">Gemini integration and demo by <a href="https://github.com/aryanvector">Aryan Sen</a></p>
+<p align="center">Developed by <a href="https://github.com/aryanvector">Aryan Sen</a> · Based on <a href="https://github.com/entbappy/Enterprise-IT-Support-Agentic-RAG-Copilot">entbappy’s original project</a></p>
 
 https://github.com/user-attachments/assets/5dd7f13d-4f55-4610-b27f-3e9af5434222
 

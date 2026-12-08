@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="736" height="67" viewBox="0 0 736 67" role="img" aria-labelledby="title">
+<title id="title">Corporate Decoder technologies and license</title>
+<g text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="650">
+<g><rect x="0" y="0" width="116" height="30" rx="6" fill="#3776AB"/><text x="58" y="20" fill="#FFFFFF">Python</text></g>
+<g><rect x="124" y="0" width="116" height="30" rx="6" fill="#087D72"/><text x="182" y="20" fill="#FFFFFF">FastAPI</text></g>
+<g><rect x="248" y="0" width="116" height="30" rx="6" fill="#225D48"/><text x="306" y="20" fill="#FFFFFF">LangGraph</text></g>
+<g><rect x="372" y="0" width="116" height="30" rx="6" fill="#6748AC"/><text x="430" y="20" fill="#FFFFFF">Gemini</text></g>
+<g><rect x="496" y="0" width="116" height="30" rx="6" fill="#285D8B"/><text x="554" y="20" fill="#FFFFFF">Pinecone</text></g>
+<g><rect x="620" y="0" width="116" height="30" rx="6" fill="#495CB3"/><text x="678" y="20" fill="#FFFFFF">Tavily</text></g>
+<g><rect x="0" y="37" width="116" height="30" rx="6" fill="#AC3821"/><text x="58" y="57" fill="#FFFFFF">HTML5</text></g>
+<g><rect x="124" y="37" width="116" height="30" rx="6" fill="#674093"/><text x="182" y="57" fill="#FFFFFF">CSS</text></g>
+<g><rect x="248" y="37" width="116" height="30" rx="6" fill="#EDCF42"/><text x="306" y="57" fill="#181506">JavaScript</text></g>
+<g><rect x="372" y="37" width="116" height="30" rx="6" fill="#0A4F67"/><text x="430" y="57" fill="#FFFFFF">SQLite</text></g>
+<g><rect x="496" y="37" width="116" height="30" rx="6" fill="#126AA9"/><text x="554" y="57" fill="#FFFFFF">Docker</text></g>
+<g><rect x="620" y="37" width="116" height="30" rx="6" fill="#396B19"/><text x="678" y="57" fill="#FFFFFF">Apache 2.0</text></g>
+</g>
+</svg>
